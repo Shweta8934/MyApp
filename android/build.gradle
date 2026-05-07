@@ -1,0 +1,30 @@
+buildscript {
+    ext {
+        // Downgrade these to stable API 35 (Android 15) or 34
+        buildToolsVersion = "35.0.0" 
+        minSdkVersion = 24
+        compileSdkVersion = 35
+        targetSdkVersion = 35
+        
+        // NDK and Kotlin versions
+        ndkVersion = "27.1.12297006"
+        kotlinVersion = "2.1.20"
+    }
+    repositories {
+        google()
+        mavenCentral()
+    }
+    configurations.all {
+        resolutionStrategy {
+            force("com.android.tools.build:gradle:8.7.2")
+        }
+    }
+    dependencies {
+        // Aligned with Gradle 8.13
+        classpath("com.android.tools.build:gradle:8.7.2")
+        classpath("com.facebook.react:react-native-gradle-plugin")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
+    }
+}
+
+apply plugin: "com.facebook.react.rootproject"
