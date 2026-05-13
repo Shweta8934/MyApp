@@ -1,12 +1,14 @@
-/**
- * Navigation Type Definitions
- * Separated to avoid circular dependencies.
- */
-
 export type RootStackParamList = {
   Splash: undefined;
-  Onboarding: undefined;
   Login: undefined;
-  Home: undefined;
-  ProductDetail: undefined;
+  Dashboard: undefined;
+  ProductDetail: {
+    id: string;
+    name: string;
+    price: string;
+    ml: string;
+    color: string;
+    category: 'Serum' | 'Cleanser' | 'Toner' | 'Moisturizer';
+  };
+  Profile: undefined;
 };
