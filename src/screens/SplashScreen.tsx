@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { View, StyleSheet, Animated, StatusBar } from 'react-native';
+import { View, Text, StyleSheet, Animated, StatusBar } from 'react-native';
 import { Theme, GlobalStyles } from '../theme/AppStyles';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../navigation/types';
@@ -34,6 +34,7 @@ const SplashScreen: React.FC<Props> = ({ navigation }) => {
         <View style={styles.logoCircle}>
           <View style={styles.logoInner} />
         </View>
+        <Text style={styles.loadingText}>Loading...</Text>
       </Animated.View>
     </View>
   );
@@ -54,6 +55,13 @@ const styles = StyleSheet.create({
     height: 50,
     borderRadius: 25,
     backgroundColor: Theme.colors.primary,
+  },
+  loadingText: {
+    marginTop: Theme.spacing.md,
+    textAlign: 'center',
+    color: Theme.colors.textPrimary,
+    fontSize: 16,
+    fontWeight: '600',
   },
 });
 

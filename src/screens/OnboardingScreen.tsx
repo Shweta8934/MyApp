@@ -3,7 +3,6 @@ import {
   View, 
   Text, 
   StyleSheet, 
-  ImageBackground, 
   TouchableOpacity, 
   SafeAreaView,
   StatusBar
@@ -22,10 +21,7 @@ const OnboardingScreen: React.FC<Props> = ({ navigation }) => {
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
-      <ImageBackground 
-        source={{ uri: 'file:///Users/dev-07/.gemini/antigravity/brain/bf622152-ae09-4927-a149-86b855b19100/skincare_model_premium_1778154718812.png' }}
-        style={styles.backgroundImage}
-      >
+      <View style={styles.backgroundImage}>
         <SafeAreaView style={styles.overlay}>
           <View style={styles.content}>
             <View style={[GlobalStyles.glassCard, styles.glassCardExtra]}>
@@ -44,7 +40,7 @@ const OnboardingScreen: React.FC<Props> = ({ navigation }) => {
             </View>
           </View>
         </SafeAreaView>
-      </ImageBackground>
+      </View>
     </View>
   );
 };
